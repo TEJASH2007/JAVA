@@ -9,7 +9,9 @@ public class ExceptionBasics{
     // }
 
     static void throwOne(String s) throws IllegalAccessException{
-        if(s == null) throw new IllegalArgumentException("String s must be not null");
+        if(s == null) {
+            throw new IllegalArgumentException("String s must be not null");
+        }
     }
 
     public static void main(String args[]){

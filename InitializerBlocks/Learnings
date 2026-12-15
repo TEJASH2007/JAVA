@@ -1,0 +1,55 @@
+InitializerBlocks = it is the block of the code inside the class body
+                    which is useful to automatically execute the code 
+                    for the execution set up.
+
+There are two types of the initializer blocks : 
+1  .  instance initializer block.  (  {...}  )
+        It runs every time whenever the new Object is created .
+        After the calling of the constructor of the super and right before the 
+        calling of the own constructor.
+
+ex : BankAccount.java
+
+execution Order :
+    Execution Order for a Single Object
+        1 .When new Child() runs, Java executes initialization in this order:
+        2. Parent static fields and static initializer blocks (in declaration order).
+        3. Child static fields and static initializer blocks (in declaration order).
+        4. Parent instance fields and instance initializer blocks (in declaration order), 
+            then Parent constructor.
+        5. Child instance fields and instance initializer blocks (in declaration order),
+             then Child constructor.
+
+    Scenario,What Happens Before main Runs
+static block is in the same class as main,Runs before main starts (because the class containing main must be initialized to call main).
+static block is in another class in the same file (like Parent / Child),Does not run before main unless main (or earlier class initialization) triggers that other class.
+"Another class has a static block, and main never touches it",Never runs at all during that execution.
+ex : ExecutionOrder.java
+
+2  .  Static initializer block.  (  static{...}  )
+        It Runs Only Once per class when first time class is actively Used such 
+        Scenarios like : Referencing the static fields , Referencing the static methods
+                            Creating the first instance of the class
+        It is useful to load the initial configuration and drivers
+ex : HttpStatusRegistry
+
+Note :  Instance Initializer block can access the this
+        Static initializer block can not access the this
+    
+Remember : 
+    Forward-reference restriction : 
+
+Best Practice To follow to write the code : 
+    Your proposed order matches Java's execution flow closely:
+
+1  Static fields (and constants)
+
+2 . Instance fields (primitives, references, etc.)
+
+3 .  Static initializer block
+
+4 . Instance initializer block
+
+5 . Constructors (including overloaded constructors)
+
+6 . Methods (public, helper, getters/setters, etc.)

@@ -1,0 +1,63 @@
+Inheritance : 
+           It is the is a relationship Ordering.
+        ex. The base class is the vehicle and the child class is car
+            Then car is a Vehicle.
+Core Concept : 
+    1 . Child class can access only the non private members of the parent.
+    2 . Every class in Java Implicitly inherits the java.lang.Object if there is 
+        No any extends.
+    
+Types of Inheritance    Is Java Supports  Meaning
+1. Single                   Yes             Super class inherited by Base class
+2. Multilevel               Yes             Chaining of the inheritance .
+3. Hierarchical             Yes             Mutiple base classes share the same super class
+4. Multiple                 No              
+5. Hybrid                   No
+
+# The Method Signature Contains the 
+1 . Method name
+2 . Parameters count
+3 . Parameters Types
+4 . Parameters Order
+
+# Remark That below is not part of the Method Signature : 
+1 . Access Modifiers (public , protected , private)
+2 . Static , final , throws and return type
+
+# How can we overload the methods : 
+1 . By changing the parameters count
+2 . By changing the parameters list
+3 . By changing the parameters Ordering
+
+# Super
+1 . Useful to call the constructor of the parent.
+2 . To access the hidden methods and members of the super class
+
+# Final class :
+Syntax : 
+        [Access Modifiers] final class className{
+
+        }
+Remark : Final class can not be extended and can not be overridden .
+ex : Java.lang.String , java.lang.math and wrapper class like : Integer , Double 
+
+
+1 . Ex 1 : Simple single level inheritance : SingleLevel.java
+
+@Override : If we programmer intetionally wants to Override then 
+
+Case 1 : @Override is written then if the overridden Method is not 
+        not match with the the parent methods then compiler will check
+        and throws the error
+
+Case 2 : @Override is not written then if the overridden Method is not 
+        not match with the the parent methods then compiler will not check
+        and so any kind of errir will compiler will not throw .
+    
+# Method Overloading :  Multiple methods with the same name but different signature 
+
+1 . Like the constructor :
+        - In the one class I can implement the Method Overloading 
+        - The base class and parent class have the same method name but different signature
+            Then again it is the method overloading.
+
